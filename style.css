@@ -48,7 +48,15 @@ h1 {
 .subtitle {
   color: var(--muted);
   font-size: 1.15rem;
+  font-weight: 500;
   margin-top: 0.35rem;
+}
+
+.bio {
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 64ch;
+  margin-top: 0.85rem;
 }
 
 .tools {
@@ -79,6 +87,7 @@ h1 {
 
 .filters {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
@@ -172,12 +181,28 @@ h1 {
   font-size: 0.92rem;
 }
 
+/* Footer & Socials */
 footer {
   border-top: 1px solid var(--border);
   margin-top: 3rem;
   padding-top: 1.5rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.contact-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 footer a {
@@ -190,11 +215,50 @@ footer a:hover {
   text-decoration: underline;
 }
 
-/* Lightbox Modal */
+#copy-email {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.25rem 0.65rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+#copy-email:hover {
+  border-color: var(--accent);
+}
+
+#copy-email.copied {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  list-style: none;
+}
+
+.socials a {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.socials a:hover {
+  color: var(--accent);
+}
+
+/* Lightbox Modal & Carousel */
 dialog {
   border: none;
   border-radius: 10px;
-  max-width: 720px;
+  max-width: 760px;
   width: calc(100% - 2rem);
   margin: auto;
   padding: 0;
@@ -215,27 +279,87 @@ dialog::backdrop {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  width: 2rem;
-  height: 2rem;
+  z-index: 2;
+  width: 2.1rem;
+  height: 2.1rem;
   border: none;
   border-radius: 999px;
   background: rgba(1, 1, 1, 0.75);
   color: #ffffff;
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   line-height: 1;
   cursor: pointer;
+}
+
+.lightbox-media {
+  position: relative;
+  background: var(--thumb-bg);
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-media.hidden {
+  display: none;
 }
 
 #lightbox-img {
   width: 100%;
   max-height: 65vh;
   object-fit: contain;
-  background: var(--thumb-bg);
   display: block;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.4rem;
+  height: 2.4rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(1, 1, 1, 0.7);
+  color: #ffffff;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-nav:hover {
+  background: var(--accent);
+}
+
+.lightbox-nav.prev {
+  left: 0.75rem;
+}
+
+.lightbox-nav.next {
+  right: 0.75rem;
+}
+
+.lightbox-nav.hidden {
+  display: none;
 }
 
 .lightbox-meta {
   padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.lightbox-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.counter {
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 .lightbox-meta h3 {

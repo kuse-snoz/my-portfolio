@@ -4,8 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Syihabbuddin Qarafi — Designer &amp; Photographer</title>
+  <meta name="description" content="Graphic design, visual identity, and event photography portfolio of Syihabbuddin Qarafi." />
+
+  <!-- Open Graph / Social Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Syihabbuddin Qarafi — Designer &amp; Photographer" />
+  <meta property="og:description" content="Selected graphic design, visual identity, and photography work." />
+  <meta property="og:url" content="https://syihabbuddinq.com/" />
+
+  <!-- Custom Inline SVG Favicon (SQ) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b24e4e'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='system-ui,sans-serif' font-weight='700' font-size='28'%3ESQ%3C/text%3E%3C/svg%3E" />
+
   <link rel="stylesheet" href="style.css" />
 
+  <!-- Google Tag Manager / Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PR3CN73Q"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -20,6 +32,9 @@
     <p class="eyebrow">Portfolio</p>
     <h1>Hi, I'm Syihabbuddin Qarafi</h1>
     <p class="subtitle">Designer &amp; Photographer</p>
+    <p class="bio">
+      Visual designer and photographer crafting brand identities, editorial posters, and event coverage. Available for freelance design and photography commissions.
+    </p>
 
     <ul class="tools" aria-label="Tools I use">
       <li>Photoshop</li>
@@ -35,13 +50,14 @@
       <div class="section-head">
         <h2>My Projects</h2>
         <div class="filters" role="group" aria-label="Filter projects">
-          <button class="filter-btn active" data-filter="all">All</button>
-          <button class="filter-btn" data-filter="design">Graphic Design</button>
-          <button class="filter-btn" data-filter="photo">Photography</button>
+          <button type="button" class="filter-btn active" data-filter="all">All</button>
+          <button type="button" class="filter-btn" data-filter="design">Graphic Design</button>
+          <button type="button" class="filter-btn" data-filter="photo">Photography</button>
         </div>
       </div>
 
       <div class="grid">
+        <!-- Single-image card example -->
         <article class="card" data-category="design" tabindex="0">
           <div class="card-thumb">
             <img src="images/project-1.jpg" alt="Brand identity and poster design preview" onerror="this.style.display='none'" />
@@ -53,7 +69,8 @@
           </div>
         </article>
 
-        <article class="card" data-category="design" tabindex="0">
+        <!-- Multi-image card example (add comma-separated paths in data-gallery) -->
+        <article class="card" data-category="design" data-gallery="images/project-2.jpg, images/project-2b.jpg" tabindex="0">
           <div class="card-thumb">
             <img src="images/project-2.jpg" alt="Editorial graphic design series preview" onerror="this.style.display='none'" />
           </div>
@@ -79,15 +96,36 @@
   </main>
 
   <footer>
-    <p>Contact me at: <a href="mailto:syihabbuddinqarafi@gmail.com">syihabbuddinqarafi@gmail.com</a></p>
+    <div class="footer-row">
+      <div class="contact-group">
+        <span>Contact me at:</span>
+        <a href="mailto:syihabbuddinqarafi@gmail.com">syihabbuddinqarafi@gmail.com</a>
+        <button type="button" id="copy-email" data-email="syihabbuddinqarafi@gmail.com">Copy Email</button>
+      </div>
+
+      <ul class="socials" aria-label="Social links">
+        <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a></li>
+        <li><a href="https://github.com/kuse-snoz" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
   </footer>
 
   <dialog id="lightbox" aria-labelledby="lightbox-title">
     <div class="lightbox-inner">
-      <button id="lightbox-close" aria-label="Close preview">&times;</button>
-      <img id="lightbox-img" src="" alt="" />
+      <button type="button" id="lightbox-close" aria-label="Close preview">&times;</button>
+
+      <div class="lightbox-media" id="lightbox-media">
+        <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image">&#8249;</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next image">&#8250;</button>
+      </div>
+
       <div class="lightbox-meta">
-        <span id="lightbox-tag" class="tag"></span>
+        <div class="lightbox-top">
+          <span id="lightbox-tag" class="tag"></span>
+          <span id="lightbox-counter" class="counter"></span>
+        </div>
         <h3 id="lightbox-title"></h3>
         <p id="lightbox-desc"></p>
       </div>
