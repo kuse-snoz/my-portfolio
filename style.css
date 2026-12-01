@@ -1,23 +1,248 @@
+:root {
+  --bg: #ffffff;
+  --surface: rgb(248, 246, 246);
+  --thumb-bg: #efecec;
+  --text: #010101;
+  --muted: #555555;
+  --accent: #b24e4e;
+  --border: #e5e0e0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  font-family: system-ui, sans-serif;
-  max-width: 800px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 3rem 1.5rem;
   line-height: 1.6;
-  background-color: #ffffff;
-  color: #010101;
+  background-color: var(--bg);
+  color: var(--text);
 }
 
 header {
-  border-bottom: 2px solid #b24e4e;
-  padding-bottom: 1rem;
-  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 1.75rem;
+  margin-bottom: 2.5rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+h1 {
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.15rem;
+  margin-top: 0.35rem;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin-top: 1.25rem;
+}
+
+.tools li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 0.25rem 0.8rem;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filters {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.35rem 0.85rem;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.5rem;
 }
 
 .card {
-  background: rgb(248, 246, 246);
-  padding: 1.5rem;
+  background: var(--surface);
   border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
-  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card.hidden {
+  display: none;
+}
+
+.card-thumb {
+  aspect-ratio: 4 / 3;
+  background: var(--thumb-bg);
+  overflow: hidden;
+}
+
+.card-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .card-thumb img {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.tag {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-body h3 {
+  font-size: 1.15rem;
+  margin: 0.25rem 0 0.4rem;
+}
+
+.card-body p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+footer a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Lightbox Modal */
+dialog {
+  border: none;
+  border-radius: 10px;
+  max-width: 720px;
+  width: calc(100% - 2rem);
+  margin: auto;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+}
+
+dialog::backdrop {
+  background: rgba(1, 1, 1, 0.65);
+}
+
+.lightbox-inner {
+  position: relative;
+}
+
+#lightbox-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(1, 1, 1, 0.75);
+  color: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#lightbox-img {
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  background: var(--thumb-bg);
+  display: block;
+}
+
+.lightbox-meta {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.lightbox-meta h3 {
+  margin: 0.25rem 0 0.4rem;
+}
+
+.lightbox-meta p {
+  color: var(--muted);
+  font-size: 0.95rem;
 }

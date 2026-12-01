@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syihabbuddin Qarafi — Designer &amp; Photographer</title>
+  <link rel="stylesheet" href="style.css" />
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-PR3CN73Q"></script>
   <script>
@@ -17,31 +17,83 @@
 </head>
 <body>
   <header>
+    <p class="eyebrow">Portfolio</p>
     <h1>Hi, I'm Syihabbuddin Qarafi</h1>
-    <p>Designer & Photographer</p>
+    <p class="subtitle">Designer &amp; Photographer</p>
+
+    <ul class="tools" aria-label="Tools I use">
+      <li>Photoshop</li>
+      <li>Illustrator</li>
+      <li>Affinity</li>
+      <li>Canva</li>
+      <li>Lightroom</li>
+    </ul>
   </header>
 
-  <section id="projects">
-    <h2>My Projects</h2>
-    <div class="card">
-      <h3>Project One</h3>
-      <p>Tools that i used: Photoshop, Ilustrator, Affiniity, Canva, Lightroom</p>
-    </div>
+  <main>
+    <section id="projects">
+      <div class="section-head">
+        <h2>My Projects</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="design">Graphic Design</button>
+          <button class="filter-btn" data-filter="photo">Photography</button>
+        </div>
+      </div>
 
-    <div class="card">
-      <h3>Project Two</h3>
-      <p>Design Graphic</p>
-    </div>
+      <div class="grid">
+        <article class="card" data-category="design" tabindex="0">
+          <div class="card-thumb">
+            <img src="images/project-1.jpg" alt="Brand identity and poster design preview" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-body">
+            <span class="tag">Graphic Design</span>
+            <h3>Project One</h3>
+            <p>Brand identity, poster layout, and typographic composition built in Illustrator and Photoshop.</p>
+          </div>
+        </article>
 
-    <div class="card">
-      <h3>Project Three</h3>
-      <p>Photos</p>
-    </div>
-  </section> 
+        <article class="card" data-category="design" tabindex="0">
+          <div class="card-thumb">
+            <img src="images/project-2.jpg" alt="Editorial graphic design series preview" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-body">
+            <span class="tag">Graphic Design</span>
+            <h3>Project Two</h3>
+            <p>Event visual system and social campaign graphics designed with Affinity and Canva.</p>
+          </div>
+        </article>
+
+        <article class="card" data-category="photo" tabindex="0">
+          <div class="card-thumb">
+            <img src="images/project-3.jpg" alt="Event and portrait photography sample" onerror="this.style.display='none'" />
+          </div>
+          <div class="card-body">
+            <span class="tag">Photography</span>
+            <h3>Project Three</h3>
+            <p>Selected event coverage and portrait frames color-graded in Lightroom.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 
   <footer>
     <p>Contact me at: <a href="mailto:syihabbuddinqarafi@gmail.com">syihabbuddinqarafi@gmail.com</a></p>
   </footer>
+
+  <dialog id="lightbox" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <button id="lightbox-close" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
+      <div class="lightbox-meta">
+        <span id="lightbox-tag" class="tag"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </dialog>
+
   <script src="script.js"></script>
 </body>
 </html>
