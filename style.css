@@ -246,8 +246,8 @@ footer a:hover {
 }
 
 .socials a {
-  color: var(--muted);
-  font-size: 0.9rem;
+  color: var(--accent);
+  font-size: 0.95rem;
 }
 
 .socials a:hover {
