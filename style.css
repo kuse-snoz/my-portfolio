@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light;
   --bg: #ffffff;
   --surface: rgb(248, 246, 246);
   --thumb-bg: #efecec;
@@ -6,6 +7,10 @@
   --muted: #555555;
   --accent: #b24e4e;
   --border: #e5e0e0;
+}
+
+html {
+  background-color: var(--bg);
 }
 
 * {
