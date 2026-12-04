@@ -1,3 +1,22 @@
+// 1. Register GSAP ScrollTrigger
+gsap.registerPlugin(ScrollTrigger);
+
+// 2. Initialize Lenis Smooth Scroll
+const lenis = new Lenis({
+  duration: 1.15,
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true
+});
+
+// 3. Synchronize Lenis with GSAP ScrollTrigger
+lenis.on('scroll', ScrollTrigger.update);
+
+gsap.ticker.add((time) => {
+  lenis.raf(time * 1000);
+});
+
+gsap.ticker.lagSmoothing(0);
+
 const filterButtons = document.querySelectorAll(".filter-btn");
 const cards = document.querySelectorAll(".card");
 const copyEmailBtn = document.getElementById("copy-email");
@@ -27,6 +46,8 @@ filterButtons.forEach((btn) => {
       const match = selected === "all" || card.dataset.category === selected;
       card.classList.toggle("hidden", !match);
     });
+
+    ScrollTrigger.refresh();
   });
 });
 
@@ -76,6 +97,7 @@ function openLightbox(card) {
   currentIndex = 0;
   renderLightboxSlide();
   lightbox.showModal();
+  lenis.stop();
 }
 
 function stepGallery(direction) {
@@ -103,6 +125,10 @@ lightbox.addEventListener("click", (e) => {
   if (e.target === lightbox) lightbox.close();
 });
 
+lightbox.addEventListener("close", () => {
+  lenis.start();
+});
+
 document.addEventListener("keydown", (e) => {
   if (!lightbox.open) return;
   if (e.key === "ArrowLeft") stepGallery(-1);
@@ -126,3 +152,29 @@ if (copyEmailBtn) {
     }
   });
 }
+
+// Subtle Header Entrance
+gsap.from("header > *", {
+  y: 20,
+  opacity: 0,
+  duration: 0.85,
+  stagger: 0.1,
+  ease: "power3.out",
+  clearProps: "transform"
+});
+
+// Portfolio Cards Scroll Reveal
+cards.forEach((card) => {
+  gsap.from(card, {
+    y: 28,
+    opacity: 0,
+    duration: 0.75,
+    ease: "power2.out",
+    clearProps: "transform",
+    scrollTrigger: {
+      trigger: card,
+      start: "top 88%",
+      once: true
+    }
+  });
+});
