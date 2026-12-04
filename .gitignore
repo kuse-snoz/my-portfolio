@@ -1,0 +1,21 @@
+# Node.js dependencies and logs
+node_modules/
+npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Windows & VS Code files
+Thumbs.db
+desktop.ini
+.vscode/
+
+# Heavy raw design/photo source files (keep only web exports like .webp, .jpg, .png, .svg)
+*.psd
+*.ai
+*.afdesign
+*.afphoto
+*.arw
+*.cr2
