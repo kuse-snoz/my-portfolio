@@ -213,73 +213,79 @@ a{
 footer {
   border-top: 1px solid var(--border);
   margin-top: 3rem;
-  padding-top: 1.5rem;
-  color: var(--muted);
-  font-size: 0.95rem;
+  padding-top: 1.75rem;
 }
 
 .footer-row {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .contact-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.footer-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.email-link {
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.email-link:hover {
+  color: var(--accent);
+}
+
+.footer-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
 }
 
-footer a {
-  color: var(--accent);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-footer a:hover {
-  text-decoration: underline;
-}
-
-#copy-email {
+#copy-email,
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.25rem;
+  padding: 0 0.95rem;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: 999px;
   color: var(--text);
-  cursor: pointer;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   font-weight: 500;
-  padding: 0.25rem 0.65rem;
+  text-decoration: none;
+  cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
-#copy-email:hover {
+#copy-email:hover,
+.social-pill:hover {
   border-color: var(--accent);
+  color: var(--accent);
 }
 
 #copy-email.copied {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
-}
-
-.socials {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.15rem;
-  list-style: none;
-}
-
-.socials a {
-  color: var(--accent);
-  font-size: 0.95rem;
-}
-
-.socials a:hover {
-  color: var(--accent);
 }
 
 /* Lightbox Modal & Carousel */
